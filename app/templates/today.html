@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel">
+    <h2>Today Queue</h2>
+    <p>{{ queue|length }} actions due.</p>
+
+    {% if error %}
+    <div class="alert error">{{ error }}</div>
+    {% endif %}
+
+    {% if queue|length == 0 %}
+    <div class="empty">No due actions. Breathe, then import more leads.</div>
+    {% else %}
+    <div class="cards">
+        {% for row in queue %}
+        <article class="card">
+            <header>
+                <h3>{{ row.name }}</h3>
+                <span class="pill">{{ row.stage }}</span>
+            </header>
+
+            <ul>
+                <li>Action: {{ row.action_type }} (due {{ row.due_date }})</li>
+                <li>Owner: {{ row.owner_name or 'n/a' }}</li>
+                <li>Phone: {{ row.phone or 'n/a' }}</li>
+                <li>Email: {{ row.email or 'n/a' }}</li>
+            </ul>
+
+            <form method="post" action="/touch/{{ row.action_id }}" class="touch-form">
+                <label>
+                    Touch
+                    <select name="touch_type">
+                        <option value="call">call</option>
+                        <option value="sms">sms</option>
+                        <option value="email">email</option>
+                        <option value="meeting">meeting</option>
+                    </select>
+                </label>
+
+                <label>
+                    Outcome
+                    <select name="outcome">
+                        <option value="no_answer">no_answer</option>
+                        <option value="replied">replied</option>
+                        <option value="interested">interested</option>
+                        <option value="won">won</option>
+                        <option value="lost">lost</option>
+                    </select>
+                </label>
+
+                <label>
+                    Notes
+                    <input type="text" name="notes" placeholder="what happened" />
+                </label>
+
+                <button type="submit">Log Touch + Next Action</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

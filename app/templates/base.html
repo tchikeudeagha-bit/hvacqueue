@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or 'Queue Machine' }}</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="shell-header">
+        <div>
+            <h1>Queue Machine</h1>
+            <p>One account, every touch logged, next action auto-created.</p>
+        </div>
+        <nav>
+            <a href="/today">Today</a>
+            <a href="/import">Import</a>
+        </nav>
+    </header>
+
+    <main class="shell-main">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
